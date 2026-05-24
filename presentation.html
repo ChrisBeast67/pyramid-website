@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How The Pyramids Were Built</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f4d674;
+            --sand: #c2a366;
+            --sand-dark: #8b7355;
+            --night: #0a0a14;
+            --night-blue: #0f1a2e;
+            --papyrus: #f4e4bc;
+            --papyrus-dark: #d4c49c;
+        }
+        
+        body {
+            background: var(--night);
+            font-family: 'Raleway', sans-serif;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        
+        /* SLIDE NAVIGATION */
+        .slide-nav {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .nav-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.3);
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-dot:hover {
+            background: rgba(212, 175, 55, 0.6);
+            transform: scale(1.2);
+        }
+        
+        .nav-dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* SLIDE COUNTER */
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            z-index: 1000;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* SLIDES */
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide-content {
+            max-width: 1100px;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        /* SLIDE 1 - TITLE */
+        .slide-title {
+            background: linear-gradient(180deg, var(--night) 0%, var(--night-blue) 100%);
+        }
+        
+        .slide-title::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        
+        .pyramid-silhouette {
+            font-size: 150px;
+            margin-bottom: 30px;
+            text-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            animation: glow-pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3)); }
+            50% { filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.5)); }
+        }
+        
+        .slide-title h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+        }
+        
+        .slide-title .subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: var(--sand);
+            margin-bottom: 40px;
+        }
+        
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 0.9rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+        
+        /* SLIDE 2 - OVERVIEW */
+        .slide-overview {
+            background: linear-gradient(180deg, var(--night-blue) 0%, #0d1520 100%);
+        }
+        
+        .slide h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .slide h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .overview-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 15px;
+            padding: 35px;
+            transition: all 0.3s;
+        }
+        
+        .overview-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+        
+        .overview-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        
+        .overview-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .overview-card p {
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        /* SLIDE 3 - SLIDE 3 STYLE */
+        .slide-quarry {
+            background: linear-gradient(180deg, #0d1520 0%, var(--night) 100%);
+        }
+        
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            text-align: left;
+        }
+        
+        .two-col .text-side {
+            padding-right: 20px;
+        }
+        
+        .two-col h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+        
+        .two-col p {
+            color: #bbb;
+            line-height: 1.9;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+        
+        .two-col .visual-side {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .visual-side .big-icon {
+            font-size: 120px;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+        }
+        
+        .stat-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            padding: 20px 30px;
+            margin-top: 25px;
+            display: inline-block;
+        }
+        
+        .stat-box .stat-num {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            display: block;
+        }
+        
+        .stat-box .stat-label {
+            color: var(--sand);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* SLIDE 4 - TRANSPORT */
+        .slide-transport {
+            background: var(--night);
+        }
+        
+        .process-flow {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 0;
+            margin-top: 50px;
+        }
+        
+        .process-step {
+            flex: 1;
+            max-width: 280px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 15px;
+            padding: 30px 25px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--gold);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-num {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--night);
+            font-size: 1.2rem;
+            margin: 0 auto 20px;
+        }
+        
+        .process-step h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        
+        .process-step p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .step-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        /* SLIDE 5 - RAMPS */
+        .slide-ramps {
+            background: linear-gradient(180deg, var(--night) 0%, var(--night-blue) 100%);
+        }
+        
+        .ramp-diagram {
+            margin-top: 40px;
+            padding: 40px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .ramp-diagram canvas {
+            display: block;
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+        
+        .ramp-types {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+        }
+        
+        .ramp-type {
+            text-align: center;
+        }
+        
+        .ramp-type h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin-top: 15px;
+        }
+        
+        .ramp-type p {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+        
+        /* SLIDE 6 - STONES */
+        .slide-stones {
+            background: var(--night-blue);
+        }
+        
+        .stone-facts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+            text-align: left;
+        }
+        
+        .stone-fact {
+            background: rgba(255,255,255,0.02);
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 4px solid var(--gold);
+        }
+        
+        .stone-fact h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .stone-fact p {
+            color: #aaa;
+            line-height: 1.7;
+        }
+        
+        /* SLIDE 7 - WORKFORCE */
+        .slide-workforce {
+            background: linear-gradient(180deg, var(--night-blue) 0%, var(--night) 100%);
+        }
+        
+        .workforce-stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 60px;
+        }
+        
+        .workforce-stat {
+            text-align: center;
+        }
+        
+        .workforce-stat .number {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .workforce-stat .label {
+            color: var(--sand);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+        
+        .workforce-note {
+            margin-top: 50px;
+            font-family: 'Crimson Text', serif;
+            font-style: italic;
+            color: #888;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* SLIDE 8 - TIMELINE */
+        .slide-timeline {
+            background: var(--night);
+        }
+        
+        .timeline {
+            position: relative;
+            margin-top: 60px;
+            padding: 0 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            background: linear-gradient(180deg, var(--gold), rgba(212, 175, 55, 0.2));
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            background: rgba(255,255,255,0.02);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        
+        .timeline-year {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content p {
+            color: #aaa;
+            line-height: 1.7;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 4px solid var(--night);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* SLIDE 9 - END */
+        .slide-end {
+            background: linear-gradient(180deg, var(--night) 0%, #050508 100%);
+        }
+        
+        .slide-end h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+        
+        .slide-end .big-icon {
+            font-size: 100px;
+            margin-bottom: 30px;
+        }
+        
+        .slide-end p {
+            font-family: 'Crimson Text', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--sand);
+            max-width: 600px;
+        }
+        
+        .credit {
+            margin-top: 60px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+        
+        .credit span {
+            color: var(--gold);
+        }
+        
+        /* NAV BUTTONS */
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .nav-prev { left: 20px; }
+        .nav-next { right: 20px; }
+        
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .slide { padding: 40px 30px; }
+            .slide-title h1 { font-size: 2.5rem; }
+            .overview-grid { grid-template-columns: 1fr; }
+            .two-col { grid-template-columns: 1fr; }
+            .process-flow { flex-direction: column; }
+            .process-step::after { display: none; }
+            .stone-facts { grid-template-columns: 1fr; }
+            .workforce-stats { flex-direction: column; gap: 40px; }
+            .timeline-item { flex-direction: column; }
+            .timeline-item:nth-child(odd) { flex-direction: column; }
+            .timeline-content { width: 100%; margin-bottom: 30px; }
+            .ramp-types { flex-direction: column; gap: 30px; }
+            .nav-btn { display: none; }
+            .slide-nav { right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <button class="nav-btn nav-prev" onclick="prevSlide()">‹</button>
+    <button class="nav-btn nav-next" onclick="nextSlide()">›</button>
+    
+    <div class="slide-nav" id="slideNav"></div>
+    <div class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">9</span></div>
+    
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide slide-title" id="slide-1">
+        <div class="slide-content">
+            <div class="pyramid-silhouette">🏛️</div>
+            <h1>HOW THE PYRAMIDS WERE BUILT</h1>
+            <p class="subtitle">A Journey Through Ancient Engineering</p>
+        </div>
+        <div class="scroll-hint">↓ Scroll to explore ↓</div>
+    </section>
+    
+    <!-- SLIDE 2: OVERVIEW -->
+    <section class="slide slide-overview" id="slide-2">
+        <div class="slide-content">
+            <h2>The Great Pyramid of Giza</h2>
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <div class="overview-icon">📐</div>
+                    <h3>Precision Engineering</h3>
+                    <p>Aligned to true north with an accuracy of 0.05 degrees. The base is level to within just 2 centimeters across 230 meters.</p>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">⛰️</div>
+                    <h3>Massive Scale</h3>
+                    <p>Original height: 146.6 meters. Over 2.3 million stone blocks, some weighing up to 80 tons. Covered with 115,000 casing stones.</p>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">👥</div>
+                    <h3>Human Workforce</h3>
+                    <p>Built by approximately 100,000 workers over 20 years. Not slaves, but skilled craftsmen and laborers working in organized teams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SLIDE 3: QUARRYING -->
+    <section class="slide slide-quarry" id="slide-3">
+        <div class="slide-content">
+            <div class="two-col">
+                <div class="text-side">
+                    <h3>Step 1: Quarrying the Stones</h3>
+                    <p>Ancient Egyptians discovered that inserting wooden wedges into natural cracks in the limestone and soaking them with water would split the rock. The wood would expand, cracking the stone along its natural grain.</p>
+                    <p>This technique, called <strong>settling</strong>, allowed workers to extract massive blocks with minimal tools. Copper chisels and balls rounded the edges.</p>
+                    <div class="stat-box">
+                        <span class="stat-num">2.3M+</span>
+                        <span class="stat-label">Blocks in Great Pyramid</span>
+                    </div>
+                </div>
+                <div class="visual-side">
+                    <div class="big-icon">⛏️</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SLIDE 4: TRANSPORT -->
+    <section class="slide slide-transport" id="slide-4">
+        <div class="slide-content">
+            <h2>Step 2: Moving the Stones</h2>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-num">1</div>
+                    <div class="step-icon">🏗️</div>
+                    <h4>Local Quarry</h4>
+                    <p>Most limestone came from quarries right next to the pyramid site, just across the Nile.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">2</div>
+                    <div class="step-icon">🚣</div>
+                    <h4>Nile River</h4>
+                    <p>Larger blocks were loaded onto wooden boats and transported during the annual flooding season.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">3</div>
+                    <div class="step-icon">🛤️</div>
+                    <h4>Sledges</h4>
+                    <p>Stones were dragged on wooden sledges over slipways, with water poured on sand to reduce friction.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">4</div>
+                    <div class="step-icon">🔧</div>
+                    <h4>Positioning</h4>
+                    <p>Workers used levers, ramps, and sheer manpower to position each block precisely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SLIDE 5: RAMPS -->
+    <section class="slide slide-ramps" id="slide-5">
+        <div class="slide-content">
+            <h2>Step 3: The Ramp System</h2>
+            <div class="ramp-diagram">
+                <canvas id="rampCanvas" width="700" height="200"></canvas>
+            </div>
+            <div class="ramp-types">
+                <div class="ramp-type">
+                    <div style="font-size: 50px;">📐</div>
+                    <h4>Straight Ramp</h4>
+                    <p>Long straight ramp leading directly to the construction level</p>
+                </div>
+                <div class="ramp-type">
+                    <div style="font-size: 50px;">🔄</div>
+                    <h4>Spiral Ramp</h4>
+                    <p>Wound around the exterior, easier to maneuver</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SLIDE 6: STONE TYPES -->
+    <section class="slide slide-stones" id="slide-6">
+        <div class="slide-content">
+            <h2>The Different Stones</h2>
+            <div class="stone-facts">
+                <div class="stone-fact">
+                    <h4>🧱 Limestone (Core Blocks)</h4>
+                    <p>The main building material. Soft enough to cut with copper tools but durable enough to last millennia. Mined locally from the Giza plateau itself.</p>
+                </div>
+                <div class="stone-fact">
+                    <h4>🔶 Granite (King's Chamber)</h4>
+                    <p>Brought from Aswan, over 800km away. Each granite block weighs 25-80 tons. Required precision cutting to fit perfectly without mortar.</p>
+                </div>
+                <div class="stone-fact">
+                    <h4>✨ White Limestone (Casing)</h4>
+                    <p>The outer shell was made of ultra-smooth white limestone from Tura, giving the pyramid its gleaming appearance in sunlight.</p>
+                </div>
+                <div class="stone-fact">
+                    <h4>🥇 Gold-Covered Capstone</h4>
+                    <p>The pyramid was originally topped with a solid gold capstone called a "pyramidion", reflecting the sun and visible for kilometers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SLIDE 7: WORKFORCE -->
+    <section class="slide slide-workforce" id="slide-7">
+        <div class="slide-content">
+            <h2>The People Who Built It</h2>
+            <div class="workforce-stats">
+                <div class="workforce-stat">
+                    <span class="number">100K+</span>
+                    <span class="label">Workers</span>
+                </div>
+                <div class="workforce-stat">
+                    <span class="number">20</span>
+                    <span class="label">Years to Build</span>
+                </div>
+                <div class="workforce-stat">
+                    <span class="number">4</span>
+                    <span class="label">Teams of Builders</span>
+                </div>
+            </div>
+            <p class="workforce-note">"These were not slaves being whipped to work. They were workers who took pride in their craft, were well-fed, and received medical care." — Excavation findings at the workers' village</p>
+        </div>
+    </section>
+    
+    <!-- SLIDE 8: TIMELINE -->
+    <section class="slide slide-timeline" id="slide-8">
+        <div class="slide-content">
+            <h2>Construction Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2560 BC</div>
+                        <p>Pharaoh Khufu commissions the Great Pyramid. Surveyors mark the foundation with extreme precision.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Years 1-10</div>
+                        <p>Foundation laying and lower courses. Core blocks placed rapidly using local limestone.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Years 10-15</div>
+                        <p>Middle sections completed. Granite from Aswan arrives. Internal chambers constructed.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Years 15-20</div>
+                        <p>Casing stones placed. Ramp removed. Pyramidion capstone installed and gilded.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2560 BC</div>
+                        <p>Khufu's pyramid stands complete — the tallest structure on Earth for 3,800 years.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SLIDE 9: END -->
+    <section class="slide slide-end" id="slide-9">
+        <div class="slide-content">
+            <div class="big-icon">🏛️</div>
+            <h2>A Wonder of the Ancient World</h2>
+            <p>The Great Pyramid of Giza stood as the tallest man-made structure for over 3,800 years — a testament to human ingenuity, organization, and determination.</p>
+            <p class="credit">Presentation by <span>Percy</span> ⚡</p>
+        </div>
+    </section>
+
+    <script>
+        // Slide Navigation
+        let currentSlide = 1;
+        const totalSlides = 9;
+        
+        // Create nav dots
+        const navContainer = document.getElementById('slideNav');
+        for (let i = 1; i <= totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot' + (i === 1 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            navContainer.appendChild(dot);
+        }
+        
+        function updateNav() {
+            const dots = document.querySelectorAll('.nav-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i + 1 === currentSlide);
+            });
+            document.getElementById('currentSlide').textContent = currentSlide;
+        }
+        
+        function goToSlide(n) {
+            currentSlide = n;
+            document.getElementById(`slide-${n}`).scrollIntoView({ behavior: 'smooth' });
+            updateNav();
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides) goToSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 1) goToSlide(currentSlide - 1);
+        }
+        
+        // Scroll detection
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const slideNum = parseInt(entry.target.id.replace('slide-', ''));
+                    currentSlide = slideNum;
+                    updateNav();
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        for (let i = 1; i <= totalSlides; i++) {
+            observer.observe(document.getElementById(`slide-${i}`));
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+        });
+        
+        // Draw ramp diagram on slide 5
+        const canvas = document.getElementById('rampCanvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            
+            // Sky gradient
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+            skyGrad.addColorStop(0, '#0a0a14');
+            skyGrad.addColorStop(1, '#1a1a2e');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h);
+            
+            // Ground
+            ctx.fillStyle = '#2a2a40';
+            ctx.fillRect(0, h - 40, w, 40);
+            
+            // Pyramid base
+            ctx.fillStyle = '#4a4a5a';
+            ctx.beginPath();
+            ctx.moveTo(w/2, 50);
+            ctx.lineTo(w/2 + 200, h - 40);
+            ctx.lineTo(w/2 - 200, h - 40);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Ramp
+            ctx.fillStyle = '#5a5a6a';
+            ctx.beginPath();
+            ctx.moveTo(w - 100, h - 40);
+            ctx.lineTo(w/2 + 150, 100);
+            ctx.lineTo(w/2 + 180, 100);
+            ctx.lineTo(w - 60, h - 40);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Block on ramp
+            ctx.fillStyle = '#6a6a7a';
+            ctx.fillRect(w/2 + 155, 110, 20, 15);
+            
+            // Labels
+            ctx.fillStyle = '#888';
+            ctx.font = '14px Raleway';
+            ctx.fillText('Workers drag blocks up the ramp', w - 250, h - 60);
+            ctx.fillText('Pyramid rises course by course', 50, h - 15);
+        }
+    </script>
+</body>
+</html>
