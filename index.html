@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Great Pyramid Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f4d674;
+            --sand: #c2a366;
+            --sand-dark: #8b7355;
+            --night: #0a0a14;
+            --night-blue: #0f1a2e;
+            --stone: #6b6b7b;
+            --stone-dark: #4a4a5a;
+        }
+        
+        body {
+            background: var(--night);
+            font-family: 'Raleway', sans-serif;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(180deg, var(--night) 0%, var(--night-blue) 100%);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .pyramid-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+            margin-bottom: 15px;
+            letter-spacing: 5px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--sand);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--night);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 30px rgba(212, 175, 55, 0.3);
+            letter-spacing: 2px;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* ANIMATION SECTION */
+        .animation-section {
+            background: linear-gradient(180deg, var(--night-blue) 0%, var(--night) 100%);
+            padding: 80px 20px;
+            min-height: 100vh;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 50px;
+        }
+        
+        .canvas-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        #canvas {
+            display: block;
+            width: 100%;
+            border-radius: 12px;
+            background: #0a0a14;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 35px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--night);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--stone-dark);
+            color: #fff;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--stone);
+            transform: translateY(-2px);
+        }
+        
+        /* SPEED CONTROL */
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .speed-control label {
+            color: var(--sand);
+            font-size: 0.9rem;
+        }
+        
+        .speed-control input[type="range"] {
+            width: 150px;
+            accent-color: var(--gold);
+        }
+        
+        /* INFO SECTION */
+        .info-section {
+            background: var(--night);
+            padding: 100px 20px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 15px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .info-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .info-card p {
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .info-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        /* FACTS SECTION */
+        .facts-section {
+            background: linear-gradient(180deg, var(--night) 0%, #0d0d1a 100%);
+            padding: 100px 20px;
+        }
+        
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .fact-item {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .fact-number {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .fact-label {
+            color: var(--sand);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: #050508;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        footer p {
+            color: var(--stone);
+            font-size: 0.85rem;
+        }
+        
+        footer span {
+            color: var(--gold);
+        }
+        
+        /* SCROLL INDICATOR */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--sand);
+            border-radius: 25px;
+            position: relative;
+        }
+        
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 3px;
+            animation: scroll-dot 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+        
+        @keyframes scroll-dot {
+            0%, 100% { opacity: 1; top: 10px; }
+            50% { opacity: 0.3; top: 25px; }
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; padding: 0 20px; }
+            .canvas-wrapper { padding: 15px; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="pyramid-icon">🏛️</div>
+            <h1>THE PYRAMID BUILDER</h1>
+            <p>Watch ancient stone blocks stack themselves into one of history's greatest monuments. An interactive journey through engineering marvel.</p>
+            <a href="#builder" class="cta-btn">Watch It Rise</a>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+    
+    <!-- ANIMATION SECTION -->
+    <section class="animation-section" id="builder">
+        <h2 class="section-title">🪨 Watch the Construction 🪨</h2>
+        <div class="canvas-wrapper">
+            <canvas id="canvas" width="840" height="500"></canvas>
+            <div class="controls">
+                <button class="btn btn-primary" id="buildBtn">Build Pyramid</button>
+                <button class="btn btn-secondary" id="resetBtn">Reset</button>
+            </div>
+            <div class="speed-control">
+                <label>Speed:</label>
+                <input type="range" id="speedSlider" min="0.5" max="3" step="0.5" value="1">
+                <span id="speedValue">1x</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- INFO SECTION -->
+    <section class="info-section">
+        <h2 class="section-title">📜 Ancient Engineering 📜</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">⏱️</div>
+                <h3>20 Years to Build</h3>
+                <p>The Great Pyramid of Giza took approximately 20 years to construct. Over 100,000 workers contributed to this massive undertaking, moving massive stone blocks into place.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">📐</div>
+                <h3>Precise Alignment</h3>
+                <p>The pyramids are perfectly aligned with the cardinal points (north, south, east, west). This incredible precision was achieved without modern technology.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🏔️</div>
+                <h3>2.3 Million Blocks</h3>
+                <p>The Great Pyramid contains an estimated 2.3 million stone blocks, weighing from 2 to 50 tons each. Some of the granite blocks used in the King's Chamber weigh up to 80 tons.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FACTS SECTION -->
+    <section class="facts-section">
+        <h2 class="section-title">🔢 Pyramid Facts 🔢</h2>
+        <div class="facts-grid">
+            <div class="fact-item">
+                <span class="fact-number">147m</span>
+                <span class="fact-label">Original Height</span>
+            </div>
+            <div class="fact-item">
+                <span class="fact-number">481ft</span>
+                <span class="fact-label">Base Perimeter</span>
+            </div>
+            <div class="fact-item">
+                <span class="fact-number">2,500+</span>
+                <span class="fact-label">Years Old</span>
+            </div>
+            <div class="fact-item">
+                <span class="fact-number">7</span>
+                <span class="fact-label">Wonders Still Standing</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+        <p>Built with <span>⚡</span> by Percy the AI Assistant</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+
+        const baseY = 420;
+        const blockWidth = 50;
+        const blockHeight = 28;
+        const pyramidLevels = 8;
+        const gap = 2;
+
+        let blocks = [];
+        let animating = false;
+        let currentBlock = 0;
+        let animationSpeed = 1;
+        let glowIntensity = 0;
+        let autoStart = true;
+
+        function generatePyramid() {
+            blocks = [];
+            for (let level = 0; level < pyramidLevels; level++) {
+                const numBlocks = pyramidLevels - level;
+                const rowWidth = numBlocks * (blockWidth + gap);
+                const startX = W/2 - rowWidth/2;
+                const y = baseY - level * (blockHeight + gap);
+                
+                for (let i = 0; i < numBlocks; i++) {
+                    blocks.push({
+                        x: startX + i * (blockWidth + gap),
+                        y: y,
+                        targetX: startX + i * (blockWidth + gap),
+                        targetY: y,
+                        level: level,
+                        placed: false,
+                        placing: false,
+                        angle: 0,
+                        fallX: 0,
+                        fallY: 0,
+                        fallSpeed: 0,
+                        rotationSpeed: (Math.random() - 0.5) * 0.25
+                    });
+                }
+            }
+        }
+
+        function drawBlock(block) {
+            ctx.save();
+            ctx.translate(block.x + blockWidth/2, block.y + blockHeight/2);
+            ctx.rotate(block.angle);
+            
+            const w = blockWidth;
+            const h = blockHeight;
+            const depth = 10;
+            const shade = 165 + block.level * 8;
+            
+            const baseColor = `rgb(${shade}, ${shade+8}, ${shade+12})`;
+            const darkColor = `rgb(${shade-35}, ${shade-30}, ${shade-25})`;
+            const lightColor = `rgb(${shade+25}, ${shade+30}, ${shade+35})`;
+            
+            if (block.placed || block.placing) {
+                // Shadow
+                ctx.fillStyle = 'rgba(0,0,0,0.35)';
+                ctx.fillRect(-w/2 + 4, -h/2 + 4, w, h);
+                
+                // Left face
+                ctx.fillStyle = darkColor;
+                ctx.beginPath();
+                ctx.moveTo(-w/2, -h/2);
+                ctx.lineTo(-w/2 - depth, -h/2 - depth);
+                ctx.lineTo(-w/2 - depth, h/2 - depth);
+                ctx.lineTo(-w/2, h/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                // Top face
+                ctx.fillStyle = lightColor;
+                ctx.beginPath();
+                ctx.moveTo(-w/2, -h/2);
+                ctx.lineTo(-w/2 - depth, -h/2 - depth);
+                ctx.lineTo(w/2 - depth, -h/2 - depth);
+                ctx.lineTo(w/2, -h/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                // Front face
+                ctx.fillStyle = baseColor;
+                ctx.fillRect(-w/2, -h/2, w, h);
+                
+                // Grid lines for stone texture
+                ctx.strokeStyle = 'rgba(0,0,0,0.15)';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(-w/2, -h/2, w, h);
+                
+                // Highlight
+                ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(-w/2, -h/2);
+                ctx.lineTo(w/2, -h/2);
+                ctx.lineTo(w/2, h/2);
+                ctx.stroke();
+                
+                // Glow when placing
+                if (block.placing && !block.placed) {
+                    ctx.strokeStyle = `rgba(212, 175, 55, ${glowIntensity * 0.8})`;
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(-w/2, -h/2, w, h);
+                }
+            } else {
+                // Flying block
+                ctx.fillStyle = `rgba(${shade}, ${shade+8}, ${shade+12}, 0.85)`;
+                ctx.fillRect(-w/2, -h/2, w, h);
+                ctx.strokeStyle = 'rgba(212, 175, 55, 0.7)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(-w/2, -h/2, w, h);
+            }
+            
+            ctx.restore();
+        }
+
+        function drawGround() {
+            // Sand gradient
+            const gradient = ctx.createLinearGradient(0, baseY + 40, 0, H);
+            gradient.addColorStop(0, '#2a2a40');
+            gradient.addColorStop(0.5, '#1f1f30');
+            gradient.addColorStop(1, '#15151f');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, baseY + blockHeight + 15, W, H - baseY);
+            
+            // Ground line with gold accent
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(60, baseY + blockHeight + 15);
+            ctx.lineTo(W - 60, baseY + blockHeight + 15);
+            ctx.stroke();
+        }
+
+        function drawStars() {
+            ctx.fillStyle = 'rgba(255,255,255,0.6)';
+            for (let i = 0; i < 80; i++) {
+                const x = (i * 137.5) % W;
+                const y = (i * 53.7) % (baseY - 80);
+                const size = (i % 3 === 0) ? 1.5 : 0.8;
+                const alpha = 0.3 + (i % 5) * 0.15;
+                ctx.globalAlpha = alpha;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        function drawMoon() {
+            ctx.fillStyle = 'rgba(255, 255, 240, 0.9)';
+            ctx.beginPath();
+            ctx.arc(680, 80, 35, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Moon craters
+            ctx.fillStyle = 'rgba(200, 200, 180, 0.4)';
+            ctx.beginPath();
+            ctx.arc(670, 70, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(695, 90, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(685, 100, 6, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function draw() {
+            // Background
+            const bgGrad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, W);
+            bgGrad.addColorStop(0, '#0f1a2e');
+            bgGrad.addColorStop(1, '#050510');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+            
+            drawStars();
+            drawMoon();
+            drawGround();
+            
+            // Draw blocks
+            for (let i = 0; i < blocks.length; i++) {
+                drawBlock(blocks[i]);
+            }
+            
+            // Progress
+            const placed = blocks.filter(b => b.placed).length;
+            ctx.fillStyle = 'rgba(212, 175, 55, 0.8)';
+            ctx.font = 'bold 14px Raleway';
+            ctx.fillText(`Blocks Placed: ${placed} / ${blocks.length}`, 25, 30);
+            
+            // Speed indicator
+            ctx.fillStyle = 'rgba(150, 150, 160, 0.8)';
+            ctx.font = '12px Raleway';
+            ctx.fillText(`Speed: ${animationSpeed}x`, W - 100, 30);
+        }
+
+        function animate() {
+            glowIntensity = (Math.sin(Date.now() / 250) + 1) / 2 * 0.8;
+            
+            if (animating && currentBlock < blocks.length) {
+                const block = blocks[currentBlock];
+                
+                if (!block.placing) {
+                    block.placing = true;
+                    block.fallX = block.targetX;
+                    block.fallY = -50 - Math.random() * 200;
+                    block.angle = (Math.random() - 0.5) * Math.PI * 0.5;
+                }
+                
+                const dx = block.targetX - block.fallX;
+                const dy = block.targetY - block.fallY;
+                
+                if (block.placed) {
+                    block.angle *= 0.85;
+                    currentBlock++;
+                    if (currentBlock >= blocks.length) {
+                        animating = false;
+                    }
+                } else {
+                    const speed = animationSpeed;
+                    block.fallX += dx * 0.12 * speed;
+                    block.fallY += (block.targetY - block.fallY) * 0.1 * speed + block.fallSpeed;
+                    block.fallSpeed += 0.6 * speed;
+                    block.angle += block.rotationSpeed * speed;
+                    
+                    block.x = block.fallX;
+                    block.y = block.fallY;
+                    
+                    // Check placement
+                    if (Math.abs(dy) < 3 && Math.abs(dx) < 3 && block.fallSpeed > 1.5) {
+                        block.placed = true;
+                        block.x = block.targetX;
+                        block.y = block.targetY;
+                        block.angle = 0;
+                        block.fallSpeed = 0;
+                    }
+                }
+            }
+            
+            draw();
+            requestAnimationFrame(animate);
+        }
+
+        // Event handlers
+        document.getElementById('buildBtn').addEventListener('click', () => {
+            if (!animating && currentBlock < blocks.length) {
+                animating = true;
+            }
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            animating = false;
+            currentBlock = 0;
+            generatePyramid();
+            blocks.forEach((block) => {
+                block.fallX = Math.random() * W;
+                block.fallY = -Math.random() * 300 - 50;
+                block.angle = (Math.random() - 0.5) * Math.PI;
+                block.placing = false;
+                block.placed = false;
+                block.fallSpeed = 0;
+                block.rotationSpeed = (Math.random() - 0.5) * 0.2;
+            });
+            setTimeout(() => { animating = true; }, 600);
+        });
+
+        document.getElementById('speedSlider').addEventListener('input', (e) => {
+            animationSpeed = parseFloat(e.target.value);
+            document.getElementById('speedValue').textContent = animationSpeed + 'x';
+        });
+
+        // Smooth scroll for CTA
+        document.querySelector('.cta-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('#builder').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initialize
+        generatePyramid();
+        animate();
+
+        // Auto-start after delay
+        setTimeout(() => {
+            animating = true;
+        }, 1500);
+    </script>
+</body>
+</html>
